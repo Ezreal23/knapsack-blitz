@@ -134,8 +134,13 @@ def solve_case(items, W):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The harness mounts the case at /input and collects /output/<id>.out,
+    # and names those mounts through env vars: on a container driver the
+    # vars hold the container paths themselves, on the process driver
+    # they hold the mounts' host directories.  Fall back to the container
+    # paths so a plain local run works too.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(f for f in os.listdir(in_dir) if f.endswith(".in"))
     if not names:
         return
